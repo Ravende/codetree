@@ -11,7 +11,7 @@ class User {
         string user_id;
         int user_level;
 
-        User(string user_id = "codetree", int user_level = 10) {
+        User(string user_id, int user_level) {
             this->user_id = user_id;
             this->user_level = user_level;
         }
@@ -21,7 +21,7 @@ int main() {
     cin >> user2_id >> user2_level;
 
     // Please write your code here.
-    User user1 = User();
+    User user1 = User("codetree", 10);
     User user2 = User(user2_id, user2_level);
 
     cout << "user " << user1.user_id << " lv " << user1.user_level << '\n';
