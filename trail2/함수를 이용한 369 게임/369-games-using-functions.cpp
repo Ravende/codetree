@@ -4,8 +4,8 @@
 using namespace std;
 
 // 숫자에 3, 6, 9 중 하나가 들어가 있는지 확인
-bool ContainNumbers(int x) {
-    while (x > 1) {
+bool Contains369(int x) {
+    while (x > 0) {
         if (x % 10 == 3 || x % 10 == 6 || x % 10 == 9) {
             return true;
         }
@@ -18,7 +18,7 @@ bool ContainNumbers(int x) {
 int CountMagicNumber(int a, int b) {
     int cnt = 0;
     for (int i = a; i <= b; i++) {
-        if (i % 3 == 0 || ContainNumbers(i))
+        if (i % 3 == 0 || Contains369(i))
             cnt++;
     }
     return cnt;
