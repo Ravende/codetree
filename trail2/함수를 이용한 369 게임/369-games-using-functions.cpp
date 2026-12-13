@@ -5,9 +5,11 @@ using namespace std;
 
 // 숫자에 3, 6, 9 중 하나가 들어가 있는지 확인
 bool ContainNumbers(int x) {
-    string str = to_string(x);
-    if (str.find("3") != string::npos || str.find("6") != string::npos || str.find("9") != string::npos) {
-        return true;
+    while (x > 1) {
+        if (x % 10 == 3 || x % 10 == 6 || x % 10 == 9) {
+            return true;
+        }
+        x /= 10;
     }
     return false;
 }
