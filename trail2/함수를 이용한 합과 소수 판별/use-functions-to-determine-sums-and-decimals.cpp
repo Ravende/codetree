@@ -5,7 +5,10 @@ using namespace std;
 int a, b;
 
 bool IsPrime(int n) {
-    for (int i = 2; i < n; i++) {
+    if (n == 1)
+        return false;
+
+    for (int i = 2; i <= n / i; i++) {
         if (n % i == 0)
             return false;
     }
@@ -14,13 +17,8 @@ bool IsPrime(int n) {
 
 bool IsSumEven(int n) {
     int sum = 0;
-    while (true) {
-        if (n < 10) {
-            sum += n;
-            break;
-        }
-
-        sum = sum + (n % 10);
+    while (n > 0) {
+        sum += n % 10;
         n /= 10;
     }
 
