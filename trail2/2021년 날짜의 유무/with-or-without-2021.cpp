@@ -6,11 +6,9 @@ int M, D;
 
 bool IsDayExist(int m, int d) {
     int days[12] = {31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
-    if (m > 12)
-        return false;
-    if (d > days[m - 1])
-        return false;
-    return true;
+    if (m <= 12 && d <= days[m - 1])
+        return true;
+    return false;
 }
 
 int main() {
