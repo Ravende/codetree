@@ -13,18 +13,18 @@ int main() {
 
     // Please write your code here.
     int cnt = 1;
-    int max = 1;
+    int ans = 1;
 
     for (int i = 1; i < N; i++) {
         if (arr[i] > arr[i - 1]) {
             cnt++;
-            if (cnt > max)
-                max = cnt;
+            if (cnt > ans)
+                ans = cnt;
         }
         else
             cnt = 1;
     }
-    cout << max << '\n';
+    cout << ans << '\n';
 
     return 0;
 }
