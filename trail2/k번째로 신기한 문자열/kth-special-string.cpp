@@ -1,7 +1,6 @@
 #include <iostream>
 #include <string>
 #include <algorithm>
-#include <vector>
 #define MAX 100
 
 using namespace std;
@@ -18,16 +17,18 @@ int main() {
     }
 
     // Please write your code here.
-    vector<string> ans;
+    string ans[MAX];
+    int cnt = 0;
     for (int i = 0; i < n; i++) {
         if (str[i].compare(0, t.length(), t) == 0) {
-            ans.push_back(str[i]);
+            ans[cnt++] = str[i];
         }
     }
 
-    sort(ans.begin(), ans.end());
+    // ans 정렬
+    sort(ans, ans + cnt);
 
-    cout << ans[k - 1] << endl;
+    cout << ans[k - 1] << '\n';
 
     return 0;
 }
